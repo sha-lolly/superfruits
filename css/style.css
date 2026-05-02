@@ -1,0 +1,397 @@
+/* =============================================================
+   Robin Lim · Superfruits Valley · Personal Website
+   SMM30503 Web Design & Development · Assignment 1
+   Theme: Earthy Green + Goji Red
+   ============================================================= */
+
+/* ---------- Palette & tokens ---------- */
+:root {
+    --green-deep: #2d5016;
+    --green-leaf: #4a7c2e;
+    --green-mist: #eaf2e1;
+    --goji-red:   #b8202b;
+    --goji-soft:  #d94f57;
+    --cream:      #fdfbf7;
+    --bark:       #2a2a2a;
+    --sand:       #e8e0cc;
+    --shadow-sm:  0 2px 6px rgba(45, 80, 22, 0.08);
+    --shadow-md:  0 8px 24px rgba(45, 80, 22, 0.12);
+    --radius:     10px;
+    --max:        1100px;
+}
+
+/* ---------- Reset basics ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--bark);
+    background: var(--cream);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--green-leaf); }
+a:hover { color: var(--goji-red); }
+
+h1, h2, h3, h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--green-deep);
+    line-height: 1.25;
+    margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); margin-top: 0; }
+h3 { font-size: 1.25rem; color: var(--goji-red); }
+
+p { margin: 0 0 1em; }
+
+blockquote {
+    margin: 1.5em 0;
+    padding: 1em 1.4em;
+    border-left: 4px solid var(--goji-red);
+    background: var(--green-mist);
+    font-style: italic;
+    color: var(--bark);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+blockquote .translation {
+    display: block;
+    font-style: normal;
+    font-size: 0.92em;
+    color: var(--green-deep);
+    margin-top: 0.4em;
+}
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+    background: var(--green-deep);
+    color: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-sm);
+}
+
+.site-header .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0.9em 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+.brand .accent { color: var(--goji-soft); }
+
+.nav-list {
+    display: flex;
+    gap: 1.6em;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list a {
+    color: var(--cream);
+    text-decoration: none;
+    padding: 0.3em 0;
+    position: relative;
+    font-weight: 500;
+}
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--goji-red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+.nav-list a:hover,
+.nav-list a.active { color: var(--cream); }
+.nav-list a:hover::after,
+.nav-list a.active::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    height: clamp(360px, 60vh, 560px);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+.hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(45, 80, 22, 0.15) 0%,
+        rgba(45, 80, 22, 0.55) 65%,
+        rgba(45, 80, 22, 0.85) 100%);
+    z-index: 2;
+}
+.hero-inner {
+    position: relative;
+    z-index: 3;
+    max-width: var(--max);
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5em 1.4em 2.4em;
+    color: var(--cream);
+}
+.hero h1 {
+    color: var(--cream);
+    margin-bottom: 0.25em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+.hero .tagline {
+    font-size: 1.1rem;
+    color: var(--cream);
+    opacity: 0.95;
+    margin-bottom: 0;
+    letter-spacing: 0.03em;
+}
+.hero .pill {
+    display: inline-block;
+    background: var(--goji-red);
+    color: var(--cream);
+    padding: 0.3em 0.9em;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-bottom: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Compact hero variant for inner pages */
+.hero--compact { height: clamp(220px, 38vh, 320px); }
+
+/* ---------- Layout helpers ---------- */
+main { display: block; }
+.section {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 3.5em 1.4em;
+}
+.section + .section { padding-top: 0; }
+.section--tinted {
+    background: var(--green-mist);
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+.section--tinted > .inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 3.5em 1.4em;
+}
+
+.eyebrow {
+    color: var(--goji-red);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 0.6em;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.lead {
+    font-size: 1.12rem;
+    color: var(--bark);
+    max-width: 56ch;
+}
+
+/* ---------- Welcome message block ---------- */
+.welcome-card {
+    background: #fff;
+    border: 1px solid var(--sand);
+    border-left: 6px solid var(--green-leaf);
+    border-radius: var(--radius);
+    padding: 1.8em 2em;
+    box-shadow: var(--shadow-sm);
+    margin-top: 1.5em;
+}
+.welcome-card p:last-child { margin-bottom: 0; }
+.signature {
+    margin-top: 1.2em;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--green-deep);
+    font-size: 1.05rem;
+}
+
+/* ---------- Highlight cards (Home) ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.4em;
+    margin-top: 2em;
+}
+.card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 1.6em 1.4em;
+    border-top: 4px solid var(--goji-red);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+.card .num {
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    color: var(--green-leaf);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.2em;
+}
+.card h3 { margin-bottom: 0.4em; color: var(--green-deep); }
+.card p { margin-bottom: 0; font-size: 0.96rem; }
+
+/* ---------- Split layout: text + image ---------- */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4em;
+    align-items: center;
+    margin-top: 1em;
+}
+.split--reverse .split-text { order: 2; }
+.split--reverse .split-image { order: 1; }
+.split-image img {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+.split-text h2 { margin-top: 0; }
+
+/* ---------- Lists styled ---------- */
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 1em 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.6em;
+}
+.feature-list li {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: var(--radius);
+    padding: 0.7em 1em;
+    font-weight: 600;
+    color: var(--green-deep);
+    position: relative;
+    padding-left: 2.2em;
+}
+.feature-list li::before {
+    content: "🌱";
+    position: absolute;
+    left: 0.7em;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.05rem;
+}
+
+/* ---------- Stat strip ---------- */
+.stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.2em;
+    margin-top: 2em;
+    padding: 1.6em;
+    background: var(--green-deep);
+    color: var(--cream);
+    border-radius: var(--radius);
+    text-align: center;
+}
+.stat .n {
+    font-family: Georgia, serif;
+    font-size: 2.4rem;
+    color: var(--goji-soft);
+    display: block;
+    line-height: 1;
+}
+.stat .l {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 0.4em;
+    opacity: 0.92;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--green-deep);
+    color: var(--cream);
+    padding: 2em 1.4em;
+    text-align: center;
+    margin-top: 3em;
+}
+.site-footer .wrap { max-width: var(--max); margin: 0 auto; }
+.site-footer p { margin: 0.3em 0; }
+.site-footer .small { opacity: 0.75; font-size: 0.85rem; }
+
+/* ---------- GSAP initial states (only when JS present) ---------- */
+.js [data-animate] { opacity: 0; }
+.js [data-animate="up"]   { transform: translateY(30px); }
+.js [data-animate="down"] { transform: translateY(-30px); }
+.js [data-animate="left"] { transform: translateX(-40px); }
+.js [data-animate="right"]{ transform: translateX(40px); }
+.js [data-animate="zoom"] { transform: scale(0.92); }
+
+/* Hero overlay text always animates; image stays visible behind */
+.js .hero-inner [data-animate] { opacity: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+    .site-header .wrap { flex-direction: column; gap: 0.6em; }
+    .nav-list { gap: 1.1em; flex-wrap: wrap; justify-content: center; }
+    .split { grid-template-columns: 1fr; gap: 1.6em; }
+    .split--reverse .split-text { order: 1; }
+    .split--reverse .split-image { order: 2; }
+    .section { padding: 2.4em 1.1em; }
+    .section--tinted > .inner { padding: 2.4em 1.1em; }
+    .welcome-card { padding: 1.3em 1.2em; }
+    .hero-inner { padding-bottom: 1.6em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-animate] { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+}
